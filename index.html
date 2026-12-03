@@ -286,6 +286,10 @@
             // 自动提取文件夹层级
             const folders = [...new Set(rawData.map(i => i.Path.split('/')[0]))];
             const folderNav = document.getElementById('folder-list');
+            if (!folders.length) {
+                folderNav.innerText = '当前版本未附带样本清单。';
+                return;
+            }
 
             folders.forEach(f => {
                 const btn = document.createElement('button');
@@ -342,6 +346,7 @@
         }
 
         async function save() {
+            if (!filteredList[currentIndex]) return;
             const typeEls = document.getElementsByName('emotionType');
             let status = 'Single';
             for (let el of typeEls) { if (el.checked) status = el.value; }
@@ -393,6 +398,7 @@
         }
 
         function skip() {
+            if (!filteredList[currentIndex]) return;
             currentIndex++;
             if (currentIndex < filteredList.length) loadVideo();
         }
